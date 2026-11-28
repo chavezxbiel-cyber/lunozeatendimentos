@@ -1,1 +1,740 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lunozê Joias | Elegância e Sofisticação</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cor-dourado: #c9a96e;
+      --cor-escura: #1a1a1a;
+      --cor-clara: #faf8f5;
+      --cor-cinza: #6c6c6c;
+    }
 
+    body {
+      font-family: 'Lato', sans-serif;
+      color: var(--cor-escura);
+      background-color: #fff;
+    }
+
+    h1, h2, h3, h4, h5, .font-playfair {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      padding: 1rem 0;
+    }
+
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--cor-escura) !important;
+      letter-spacing: 2px;
+    }
+
+    .navbar-brand span {
+      color: var(--cor-dourado);
+    }
+
+    .nav-link {
+      color: var(--cor-escura) !important;
+      font-weight: 400;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      margin: 0 0.5rem;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--cor-dourado) !important;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #faf8f5 0%, #f0e9df 100%);
+      padding: 8rem 0 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201, 169, 110, 0.15) 0%, transparent 70%);
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero .lead {
+      font-size: 1.1rem;
+      color: var(--cor-cinza);
+      margin-bottom: 2rem;
+    }
+
+    .btn-dourado {
+      background-color: var(--cor-dourado);
+      color: #fff;
+      border: none;
+      padding: 0.8rem 2.5rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      border-radius: 0;
+    }
+
+    .btn-dourado:hover {
+      background-color: #b8945a;
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(201, 169, 110, 0.3);
+    }
+
+    .btn-outline-dourado {
+      border: 1px solid var(--cor-dourado);
+      color: var(--cor-dourado);
+      background: transparent;
+      padding: 0.8rem 2.5rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      border-radius: 0;
+    }
+
+    .btn-outline-dourado:hover {
+      background-color: var(--cor-dourado);
+      color: #fff;
+    }
+
+    .hero-img-placeholder {
+      width: 100%;
+      height: 420px;
+      background: linear-gradient(135deg, #e8ddd0 0%, #d4c4a8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0;
+      position: relative;
+    }
+
+    .hero-img-placeholder i {
+      font-size: 6rem;
+      color: var(--cor-dourado);
+      opacity: 0.5;
+    }
+
+    /* Rastreamento */
+    .rastreamento {
+      background-color: var(--cor-escura);
+      color: #fff;
+      padding: 4rem 0;
+    }
+
+    .rastreamento h2 {
+      color: #fff;
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .rastreamento p {
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 2rem;
+    }
+
+    .rastreamento .form-control {
+      border-radius: 0;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      padding: 0.8rem 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .rastreamento .form-control::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .rastreamento .form-control:focus {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: var(--cor-dourado);
+      box-shadow: none;
+      color: #fff;
+    }
+
+    /* Seção sobre */
+    .sobre {
+      padding: 5rem 0;
+      background-color: #fff;
+    }
+
+    .sobre h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .sobre .divisor {
+      width: 60px;
+      height: 2px;
+      background-color: var(--cor-dourado);
+      margin: 1.5rem 0;
+    }
+
+    .sobre p {
+      color: var(--cor-cinza);
+      line-height: 1.9;
+      font-size: 1rem;
+    }
+
+    .sobre-img-placeholder {
+      width: 100%;
+      height: 400px;
+      background: linear-gradient(135deg, #f0e9df 0%, #e0d5c3 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sobre-img-placeholder i {
+      font-size: 5rem;
+      color: var(--cor-dourado);
+      opacity: 0.5;
+    }
+
+    /* Diferenciais */
+    .diferenciais {
+      padding: 5rem 0;
+      background-color: var(--cor-clara);
+    }
+
+    .diferencial-card {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      background: #fff;
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+
+    .diferencial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    .diferencial-card .icone {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: var(--cor-clara);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .diferencial-card:hover .icone {
+      background: var(--cor-dourado);
+    }
+
+    .diferencial-card .icone i {
+      font-size: 1.8rem;
+      color: var(--cor-dourado);
+      transition: color 0.3s ease;
+    }
+
+    .diferencial-card:hover .icone i {
+      color: #fff;
+    }
+
+    .diferencial-card h4 {
+      font-size: 1.2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .diferencial-card p {
+      color: var(--cor-cinza);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    /* CTA final */
+    .cta-final {
+      padding: 5rem 0;
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+      color: #fff;
+      text-align: center;
+    }
+
+    .cta-final h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .cta-final p {
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 2rem;
+      font-size: 1.05rem;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: #111;
+      color: rgba(255, 255, 255, 0.75);
+      padding: 4rem 0 0;
+      font-size: 0.9rem;
+    }
+
+    .footer h5 {
+      color: var(--cor-dourado);
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 1.5rem;
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+    }
+
+    .footer a {
+      color: rgba(255, 255, 255, 0.75);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer a:hover {
+      color: var(--cor-dourado);
+    }
+
+    .footer .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    .footer .footer-brand span {
+      color: var(--cor-dourado);
+    }
+
+    .footer p {
+      margin-bottom: 0.5rem;
+      line-height: 1.8;
+    }
+
+    .footer .footer-divider {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      margin-top: 3rem;
+      padding: 1.5rem 0;
+    }
+
+    .footer .footer-divider p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .footer .cnpj-info {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.8;
+    }
+
+    .footer .footer-contato i {
+      color: var(--cor-dourado);
+      margin-right: 0.5rem;
+      width: 18px;
+    }
+
+    /* Política de Privacidade - Offcanvas */
+    .offcanvas {
+      width: 600px !important;
+    }
+
+    .offcanvas-body h6 {
+      color: var(--cor-dourado);
+      font-weight: 700;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+    }
+
+    .offcanvas-body p,
+    .offcanvas-body li {
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: #444;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero {
+        padding: 6rem 0 3rem;
+      }
+
+      .offcanvas {
+        width: 100% !important;
+      }
+
+      .hero-img-placeholder {
+        height: 280px;
+        margin-top: 2rem;
+      }
+
+      .sobre-img-placeholder {
+        height: 280px;
+        margin-top: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">LUNOZÊ<span>.</span></a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav align-items-center">
+          <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
+          <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+          <li class="nav-item"><a class="nav-link" href="#diferenciais">Diferenciais</a></li>
+          <li class="nav-item"><a class="nav-link" href="#rastreamento">Rastrear</a></li>
+          <li class="nav-item ms-lg-3">
+            <a class="btn btn-dourado btn-sm px-4" href="#contato">Contato</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="inicio">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6">
+          <p class="text-uppercase mb-3" style="color: var(--cor-dourado); letter-spacing: 3px; font-size: 0.8rem; font-weight: 700;">Joias Artesanais</p>
+          <h1>Elegância que<br>conta histórias.</h1>
+          <p class="lead">Peças exclusivas feitas à mão com o cuidado e a sofisticação que você merece. Descubra o brilho da verdadeira joalheria artesanal.</p>
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a href="#contato" class="btn btn-dourado">Fale Conosco</a>
+            <a href="#sobre" class="btn btn-outline-dourado">Nossa História</a>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="hero-img-placeholder">
+            <i class="bi bi-gem"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RASTREAMENTO ===== -->
+  <section class="rastreamento" id="rastreamento">
+    <div class="container">
+      <div class="row justify-content-center text-center mb-4">
+        <div class="col-lg-8">
+          <h2>Rastrear minha compra</h2>
+          <p>Digite o código de rastreio e acompanhe o seu pedido:</p>
+        </div>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-6">
+          <form class="d-flex gap-2" onsubmit="event.preventDefault(); alert('Funcionalidade de rastreamento demonstrativa. Em produção, integre com a API dos Correios ou transportadora.');">
+            <input type="text" class="form-control" placeholder="Digite o código de rastreio..." aria-label="Código de rastreio" required>
+            <button type="submit" class="btn btn-dourado px-4" style="white-space: nowrap;">
+              <i class="bi bi-search me-2"></i>Rastrear
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SOBRE ===== -->
+  <section class="sobre" id="sobre">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="sobre-img-placeholder">
+            <i class="bi bi-stars"></i>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <p class="text-uppercase mb-2" style="color: var(--cor-dourado); letter-spacing: 3px; font-size: 0.8rem; font-weight: 700;">Nossa Essência</p>
+          <h2>Arte, delicadeza e<br>exclusividade.</h2>
+          <div class="divisor"></div>
+          <p>Cada peça Lunozê é criada com dedicação e olhar apurado para os detalhes. Acreditamos que uma joia não é apenas um acessório — é uma extensão da sua personalidade, um símbolo de momentos especiais e uma forma de expressar quem você é.</p>
+          <p>Do desenho à finalização, tudo é feito com o cuidado de quem entende que sofisticação está nos mínimos detalhes. Materiais selecionados, acabamento impecável e design atemporal são a marca da nossa joalheria.</p>
+          <a href="#diferenciais" class="btn btn-outline-dourado mt-3">Conheça nossos diferenciais</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DIFERENCIAIS ===== -->
+  <section class="diferenciais" id="diferenciais">
+    <div class="container">
+      <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-8">
+          <p class="text-uppercase mb-2" style="color: var(--cor-dourado); letter-spacing: 3px; font-size: 0.8rem; font-weight: 700;">Por que escolher a Lunozê</p>
+          <h2 class="font-playfair" style="font-size: 2.5rem;">Nossos Diferenciais</h2>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="diferencial-card">
+            <div class="icone"><i class="bi bi-gem"></i></div>
+            <h4>Materiais Premium</h4>
+            <p>Trabalhamos apenas com materiais de alta qualidade, selecionados para garantir durabilidade e brilho duradouro.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="diferencial-card">
+            <div class="icone"><i class="bi bi-hand-thumbs-up"></i></div>
+            <h4>Feito à Mão</h4>
+            <p>Cada peça é produzida artesanalmente, com atenção individual a cada detalhe, tornando-a única.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="diferencial-card">
+            <div class="icone"><i class="bi bi-truck"></i></div>
+            <h4>Envio Seguro</h4>
+            <p>Embalagem cuidadosa e envio rastreado para todo o Brasil, garantindo que sua joia chegue perfeita.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA FINAL ===== -->
+  <section class="cta-final" id="contato">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <h2 class="font-playfair">Pronta para brilhar?</h2>
+          <p>Entre em contato conosco e descubra a peça perfeita para você ou para presentear alguém especial.</p>
+          <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a href="https://wa.me/5587996316579" target="_blank" class="btn btn-dourado">
+              <i class="bi bi-whatsapp me-2"></i>WhatsApp
+            </a>
+            <a href="mailto:dani_arocha@hotmai.com" class="btn btn-outline-dourado">
+              <i class="bi bi-envelope me-2"></i>E-mail
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Coluna Marca -->
+        <div class="col-lg-4 col-md-6">
+          <a href="#" class="footer-brand">LUNOZÊ<span>.</span></a>
+          <p class="mt-2 mb-3">Joias artesanais com design exclusivo e acabamento impecável. Elegância que conta histórias.</p>
+          <div class="footer-contato">
+            <p><i class="bi bi-envelope"></i> <a href="mailto:dani_arocha@hotmai.com">dani_arocha@hotmai.com</a></p>
+            <p><i class="bi bi-telephone"></i> <a href="tel:+5587996316579">(87) 99631-6579</a></p>
+            <p><i class="bi bi-whatsapp"></i> <a href="https://wa.me/5587996316579" target="_blank">(87) 99631-6579</a></p>
+          </div>
+        </div>
+
+        <!-- Coluna Localização -->
+        <div class="col-lg-3 col-md-6">
+          <h5>Localização</h5>
+          <p><i class="bi bi-geo-alt" style="color: var(--cor-dourado);"></i> Rua Dom José, 105<br>
+          Complemento: Apt 01<br>
+          Bairro: Santo Antônio<br>
+          CEP: 55293-120<br>
+          Garanhuns — Pernambuco</p>
+        </div>
+
+        <!-- Coluna Correspondência / CNPJ -->
+        <div class="col-lg-3 col-md-6">
+          <h5>Correspondência</h5>
+          <div class="cnpj-info">
+            <p>33.675.829 Danielle Alves Rocha<br>
+            Rua Dom José, 105 — Apt 01<br>
+            Santo Antônio<br>
+            Garanhuns — PE<br>
+            CEP: 55293-120</p>
+            <p class="mt-2"><strong style="color: var(--cor-dourado);">CNPJ:</strong> 33.675.829/0001-43</p>
+          </div>
+        </div>
+
+        <!-- Coluna Links -->
+        <div class="col-lg-2 col-md-6">
+          <h5>Links</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#inicio">Início</a></li>
+            <li class="mb-2"><a href="#sobre">Sobre</a></li>
+            <li class="mb-2"><a href="#diferenciais">Diferenciais</a></li>
+            <li class="mb-2"><a href="#rastreamento">Rastrear Pedido</a></li>
+            <li class="mb-2"><a href="#" data-bs-toggle="offcanvas" data-bs-target="#politicaPrivacidade">Política de Privacidade</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Rodapé inferior -->
+      <div class="footer-divider">
+        <div class="row align-items-center">
+          <div class="col-md-6 text-center text-md-start">
+            <p>&copy; 2026 Lunozê Joias. Todos os direitos reservados.</p>
+          </div>
+          <div class="col-md-6 text-center text-md-end">
+            <p>CNPJ: 33.675.829/0001-43</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== OFF-CANVAS: POLÍTICA DE PRIVACIDADE ===== -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="politicaPrivacidade" aria-labelledby="politicaPrivacidadeLabel">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title font-playfair" id="politicaPrivacidadeLabel" style="font-size: 1.4rem;">
+        Política de Privacidade
+      </h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+    </div>
+    <div class="offcanvas-body">
+      <p class="text-muted" style="font-size: 0.8rem;">Última atualização: 28 de novembro de 2026</p>
+
+      <p>A <strong>Lunozê Joias</strong>, inscrita no CNPJ <strong>33.675.829/0001-43</strong>, com sede em Garanhuns — PE, valoriza a sua privacidade e está comprometida com a proteção dos seus dados pessoais, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD).</p>
+
+      <h6>1. Dados Coletados</h6>
+      <p>Coletamos apenas os dados necessários para a prestação dos nossos serviços, incluindo:</p>
+      <ul>
+        <li>Nome completo;</li>
+        <li>E-mail e telefone/WhatsApp;</li>
+        <li>Endereço de entrega e correspondência;</li>
+        <li>CPF (quando necessário para emissão de nota fiscal);</li>
+        <li>Dados de navegação (cookies e analytics).</li>
+      </ul>
+
+      <h6>2. Finalidade do Tratamento</h6>
+      <p>Seus dados são utilizados para:</p>
+      <ul>
+        <li>Processar e enviar pedidos;</li>
+        <li>Comunicar sobre o status do pedido;</li>
+        <li>Responder a solicitações de atendimento;</li>
+        <li>Enviar comunicações de marketing (mediante consentimento);</li>
+        <li>Cumprir obrigações legais e regulatórias.</li>
+      </ul>
+
+      <h6>3. Compartilhamento de Dados</h6>
+      <p>Não vendemos seus dados. O compartilhamento ocorre apenas com parceiros essenciais à execução do serviço, como transportadoras e gateways de pagamento, sempre com contratos de confidencialidade e em conformidade com a LGPD.</p>
+
+      <h6>4. Seus Direitos</h6>
+      <p>Como titular de dados, você tem direito a:</p>
+      <ul>
+        <li>Confirmar a existência de tratamento;</li>
+        <li>Acessar seus dados;</li>
+        <li>Corrigir dados incompletos ou desatualizados;</li>
+        <li>Solicitar a anonimização, bloqueio ou eliminação de dados desnecessários;</li>
+        <li>Revogar o consentimento a qualquer momento;</li>
+        <li>Solicitar a portabilidade dos dados.</li>
+      </ul>
+      <p>Para exercer seus direitos, entre em contato pelo e-mail: <a href="mailto:dani_arocha@hotmai.com" style="color: var(--cor-dourado);">dani_arocha@hotmai.com</a>.</p>
+
+      <h6>5. Segurança dos Dados</h6>
+      <p>Adotamos medidas técnicas e administrativas para proteger seus dados contra acessos não autorizados, perda, alteração ou destruição. Utilizamos conexões criptografadas (SSL) e armazenamento seguro.</p>
+
+      <h6>6. Cookies</h6>
+      <p>Utilizamos cookies para melhorar sua experiência de navegação, personalizar conteúdo e analisar o tráfego do site. Você pode desativar os cookies nas configurações do seu navegador, mas isso pode afetar funcionalidades do site.</p>
+
+      <h6>7. Retenção de Dados</h6>
+      <p>Seus dados serão retidos pelo tempo necessário para cumprir as finalidades descritas nesta política, ou conforme exigido por lei. Após esse período, serão eliminados de forma segura.</p>
+
+      <h6>8. Alterações nesta Política</h6>
+      <p>Reservamo-nos o direito de atualizar esta Política de Privacidade a qualquer momento. Recomendamos que você a revise periodicamente. Alterações significativas serão comunicadas em nosso site.</p>
+
+      <h6>9. Contato do Encarregado (DPO)</h6>
+      <p>Para questões relacionadas à privacidade e proteção de dados:</p>
+      <p><strong>Danielle Alves Rocha</strong><br>
+      E-mail: <a href="mailto:dani_arocha@hotmai.com" style="color: var(--cor-dourado);">dani_arocha@hotmai.com</a><br>
+      Telefone: (87) 99631-6579<br>
+      Endereço: Rua Dom José, 105 — Apt 01, Santo Antônio, Garanhuns — PE, CEP 55293-120</p>
+
+      <p class="mt-4 text-muted" style="font-size: 0.8rem;">Esta política é regida pelas leis brasileiras, em especial pela LGPD (Lei nº 13.709/2018) e pelo Marco Civil da Internet (Lei nº 12.965/2014).</p>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', function () {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.08)';
+        navbar.style.padding = '0.6rem 0';
+      } else {
+        navbar.style.boxShadow = 'none';
+        navbar.style.padding = '1rem 0';
+      }
+    });
+
+    // Smooth scroll para links internos
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const offset = 80;
+          const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Fechar navbar mobile ao clicar em link
+    const navbarCollapse = document.getElementById('navbarNav');
+    document.querySelectorAll('#navbarNav .nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        if (navbarCollapse.classList.contains('show')) {
+          new bootstrap.Collapse(navbarCollapse).hide();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
